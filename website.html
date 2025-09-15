@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling and JavaScript</title>
+  <style>
+    /* Basic Styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f4f9;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    /* Step 1: Responsive Design */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive for small screens */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Step 2: Image Carousel */
+    .carousel img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Step 3: API Data Box */
+    #api-data {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Advanced Styling & JavaScript Demo</h1>
+
+  <div class="container">
+    <!-- Interactive Quiz -->
+    <div class="box">
+      <h2>Quiz</h2>
+      <p id="quiz-question">What is 2 + 2?</p>
+      <button onclick="checkAnswer(3)">3</button>
+      <button onclick="checkAnswer(4)">4</button>
+      <button onclick="checkAnswer(5)">5</button>
+      <p id="quiz-result"></p>
+    </div>
+
+    <!-- Image Carousel -->
+    <div class="box carousel">
+      <h2>Image Carousel</h2>
+      <img id="carousel-img" src="C:\Users\USER\OneDrive\图片\Camera Roll\WIN_20250823_12_06_26_Pro.jpg" alt="carousel">
+      <br><br>
+      <button onclick="prevImage()">Prev</button>
+      <button onclick="nextImage()">Next</button>
+    </div>
+  </div>
+
+  <!-- Fetch API Data -->
+  <div class="box" style="margin-top:20px;">
+    <h2>Fetch API Data (Jokes)</h2>
+    <button onclick="getJoke()">Get a Joke</button>
+    <p id="api-data">Click the button to load a joke!</p>
+  </div>
+
+  <script>
+    // Step 2: Quiz
+    function checkAnswer(answer) {
+      const result = document.getElementById("quiz-result");
+      if (answer === 4) {
+        result.textContent = "✅ Correct!";
+        result.style.color = "green";
+      } else {
+        result.textContent = "❌ Wrong! Try again.";
+        result.style.color = "red";
+      }
+    }
+
+    // Step 2: Image Carousel
+    const images = [
+      "https://via.placeholder.com/400x200?text=Image+1",
+      "https://via.placeholder.com/400x200?text=Image+2",
+      "https://via.placeholder.com/400x200?text=Image+3"
+    ];
+    let currentIndex = 0;
+
+    function showImage() {
+      document.getElementById("carousel-img").src = images[currentIndex];
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage();
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage();
+    }
+
+    // Step 3: Fetch Data from API
+    async function getJoke() {
+      const response = await fetch("https://official-joke-api.appspot.com/random_joke");
+      const data = await response.json();
+      document.getElementById("api-data").textContent = data.setup + " - " + data.punchline;
+    }
+  </script>
+</body>
+</html>
